@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Activity 2 – Lists</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #1a1500;
+      --card: #221d00;
+      --accent: #ffd166;
+      --accent2: #ffb347;
+      --text: #fff8e1;
+      --muted: #a89060;
+      --border: rgba(255,209,102,0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 40px 20px;
+    }
+    .bg-layer {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    }
+    .bg-layer::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,209,102,0.15) 0%, transparent 70%);
+      top: -150px; left: -150px;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .bg-layer::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,179,71,0.10) 0%, transparent 70%);
+      bottom: -100px; right: -100px;
+      animation: drift2 15s ease-in-out infinite alternate;
+    }
+    @keyframes drift  { to { transform: translate(60px,50px); } }
+    @keyframes drift2 { to { transform: translate(-40px,-60px); } }
+
+    .wrapper {
+      position: relative; z-index: 1;
+      max-width: 560px; width: 100%;
+      display: flex; flex-direction: column; align-items: center; gap: 32px;
+      animation: fadeUp 0.8s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--accent);
+      border: 1px solid rgba(255,209,102,0.35);
+      padding: 5px 18px; border-radius: 100px;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 8vw, 4rem);
+      font-weight: 900; text-align: center; line-height: 1.1;
+      background: linear-gradient(135deg, #fff 20%, var(--accent) 60%, var(--accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .subtitle {
+      text-align: center; color: var(--muted); font-size: 0.95rem; line-height: 1.7;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 36px 28px;
+      display: flex; flex-direction: column; gap: 24px;
+      box-shadow: 0 0 40px -10px rgba(255,209,102,0.12);
+    }
+
+    .section-label {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); font-weight: 500; margin-bottom: 8px;
+    }
+    .list-block { display: flex; flex-direction: column; gap: 4px; }
+
+    ol, ul { padding-left: 20px; }
+    ol li, ul li {
+      font-size: 1.05rem; padding: 5px 0; color: var(--text);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    ol li:last-child, ul li:last-child { border-bottom: none; }
+    ol li::marker { color: var(--accent); font-weight: 700; }
+    ul li::marker { color: var(--accent2); }
+    ol ol { margin-top: 6px; list-style-type: circle; }
+    ol ol li { font-size: 0.95rem; color: var(--muted); }
+
+    .divider { height: 1px; background: var(--border); }
+
+    .btn {
+      align-self: center;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px; border-radius: 100px;
+      background: var(--accent); color: #1a1500;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; transition: all 0.25s;
+      border: none; cursor: pointer;
+    }
+    .btn:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,209,102,0.3); }
+
+    .back {
+      font-size: 0.82rem; color: var(--muted); text-decoration: none;
+      letter-spacing: 0.05em; transition: color 0.2s;
+    }
+    .back:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="wrapper">
+  <div class="badge">Activity 02</div>
+  <h1>Lists</h1>
+  <p class="subtitle">Ordered and unordered HTML lists — favorite fruits with nested items, and a Cebu bucket list.</p>
+
+  <div class="card">
+    <div class="list-block">
+      <div class="section-label">Ordered List: Favorite Fruits</div>
+      <ol>
+        <li>Watermelon</li>
+        <li>Banana
+          <ol>
+            <li>Rambutan</li>
+            <li>Mango</li>
+          </ol>
+        </li>
+        <li>Pineapple</li>
+        <li>Grapes</li>
+        <li>Orange</li>
+      </ol>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="list-block">
+      <div class="section-label">Unordered List: Bucket List</div>
+      <ul>
+        <li>Moalboal</li>
+        <li>Badian</li>
+        <li>Compostela</li>
+        <li>Oslob</li>
+      </ul>
+    </div>
+  </div>
+
+  <a class="btn" href="activity2.html">Open activity2.html →</a>
+  <a class="back" href="index.html">← Back to Index</a>
+</div>
+</body>
+</html>
